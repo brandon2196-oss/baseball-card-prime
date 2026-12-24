@@ -51,11 +51,12 @@ Rebuild the image from the prime (instant):
 
     python decode.py alexander_front_80px.meta.json
 
-Rebuild **and** re-prove primality (slower — runs Miller–Rabin again):
+Rebuild **and** re-run the primality tests (slower, runs Miller-Rabin again):
 
     python verify.py alexander_front_80px.meta.json
 
-`verify.py` confirms two things independently: that the number is prime, and
+`verify.py` confirms two things independently: that the number passes the
+primality tests, and
 that `prime − nonce` reconstructs an image whose SHA-256 matches the recorded
 original.
 
@@ -66,9 +67,9 @@ Miller–Rabin rounds (via GMP/gmpy2) — the same standard used for essentially
 large general primes. A deterministic ECPP proof would be a separate, far larger
 computation.
 
-The metadata records the number of Miller–Rabin rounds requested from GMP. Since
-version 6.2, GMP counts its Baillie–PSW test as the first 24 of them, so a request
-for 50 rounds runs Baillie–PSW plus 26, and a request for 5 runs Baillie–PSW alone.
+The metadata records the number of Miller-Rabin rounds requested from GMP. Since
+version 6.2, GMP counts its Baillie-PSW test as the first 24 of them, so a request
+for 50 rounds runs Baillie-PSW plus 26, and a request for 5 runs Baillie-PSW alone.
 
 ## Homage
 
