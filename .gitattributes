@@ -1,3 +1,5 @@
+# Same bytes on every machine, so MANIFEST.sha256 always matches.
+* text=auto eol=lf
 *.prime.txt -diff linguist-generated
 *.ots binary
 # Milestone manifest was OpenTimestamped on Windows (CRLF). Pin byte-exact so the

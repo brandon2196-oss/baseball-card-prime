@@ -7,7 +7,7 @@ nonce returns the exact image, bit-for-bit.
 To verify any entry (needs: pip install gmpy2 pillow):
     python verify.py <name>.meta.json
 
-That re-tests primality (BPSW + 50 Miller-Rabin rounds) and rebuilds the image
+That re-tests primality (BPSW + at least 26 Miller-Rabin rounds) and rebuilds the image
 from the prime, confirming the SHA-256 matches. Primes are probable primes by
 the BPSW standard used for all large general primes; a deterministic ECPP proof
 would be a separate, much larger computation.
