@@ -26,13 +26,16 @@ licensed sports trading card — which, to our knowledge, has not been done befo
 | File | Resolution | Digits | Verified |
 |------|-----------|--------|----------|
 | `alexander_front_50px` | 36×50 | 13,005 | yes |
-| `alexander_back_50px`  | 50×32 | 13,004 | yes |
+| `alexander_back_50px`  | 50×36 | 13,004 | yes |
 | `alexander_front_64px` | 46×64 | 21,270 | yes |
-| `alexander_back_64px`  | 64×41 | 21,269 | yes |
+| `alexander_back_64px`  | 64×46 | 21,269 | yes |
 | `alexander_front_80px` | 57×80 | 32,945 | yes |
-| `alexander_back_80px`  | 80×51 | 32,944 | yes |
+| `alexander_back_80px`  | 80×57 | 32,944 | yes |
+| `alexander_front_100px` | 72×100 | 52,018 | yes |
+| `alexander_back_100px`  | 100×72 | 52,018 | yes |
+| `alexander_front_128px` | 92×128 | 85,079 | yes |
 
-Higher resolutions (100px and up) are being added as they finish.
+The 128px back is not finished.
 
 Each card ships as:
 - `<name>.prime.txt` — the prime, in full
@@ -62,6 +65,10 @@ These are **probable primes** by the Baillie–PSW test plus additional
 Miller–Rabin rounds (via GMP/gmpy2) — the same standard used for essentially all
 large general primes. A deterministic ECPP proof would be a separate, far larger
 computation.
+
+The metadata records the number of Miller–Rabin rounds requested from GMP. Since
+version 6.2, GMP counts its Baillie–PSW test as the first 24 of them, so a request
+for 50 rounds runs Baillie–PSW plus 26, and a request for 5 runs Baillie–PSW alone.
 
 ## Homage
 

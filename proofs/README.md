@@ -3,7 +3,7 @@
 This folder permanently preserves the **first** Bitcoin-confirmed timestamp for this
 project: the original set of six primes (CJ Alexander, front + back, at 50px / 64px /
 80px). It is the immutable proof of *when* a baseball card was first encoded as a
-provable prime number and published.
+probable prime number and published.
 
 - `milestone-2026-06-26.MANIFEST.sha256` — the exact manifest (SHA-256 of every file in
   that original set) as it stood on 2026-06-26.
@@ -15,6 +15,16 @@ These two files never change. The top-level `../MANIFEST.sha256` and
 `../MANIFEST.sha256.ots` roll forward to cover the full, growing set (100px and beyond)
 and are re-stamped as new primes are minted — but this milestone stays frozen so the
 priority claim is always independently verifiable.
+
+## The July 2026 set
+
+- `milestone-2026-07-01.MANIFEST.sha256` and its `.ots`: the list as it stood on
+  2026-07-01, after the 100px cards and the 128px front were added. **Confirmed in the
+  Bitcoin blockchain** (block **956227**).
+
+Both archived lists hold the fingerprints of the files as they were on the Windows PC
+that made them. Text files there used CRLF line endings, so their fingerprints can
+differ from the copies GitHub serves. The primes and images are identical.
 
 ## Verify it yourself
 
