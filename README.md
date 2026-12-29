@@ -64,12 +64,41 @@ original.
 
 These are **probable primes** by the Baillie–PSW test plus additional
 Miller–Rabin rounds (via GMP/gmpy2) — the same standard used for essentially all
-large general primes. A deterministic ECPP proof would be a separate, far larger
-computation.
+large general primes. A deterministic ECPP proof is a separate, far larger
+computation. The 50px front now has one, described below.
 
 The metadata records the number of Miller-Rabin rounds requested from GMP. Since
 version 6.2, GMP counts its Baillie-PSW test as the first 24 of them, so a request
 for 50 rounds runs Baillie-PSW plus 26, and a request for 5 runs Baillie-PSW alone.
+
+## Proof for the 50px front
+
+The 50px front is a proven prime. The other eight are probable primes.
+
+The proof is an elliptic curve primality certificate (ECPP) of 861 steps, computed
+in December 2026 with [CM](https://www.multiprecision.org/cm/) 0.4.4 in about 58
+hours on 12 processor cores. Two files hold it:
+
+- `alexander_front_50px.cert.gp`: the certificate in PARI/GP format
+- `alexander_front_50px.cert.primo`: the same certificate in Primo format
+
+The PARI/GP file was checked with PARI/GP 2.15.4 and 2.17.3 on two computers. The
+Primo file was written by the same program from the same data and has not been
+checked separately.
+
+To check it yourself, install [PARI/GP](https://pari.math.u-bordeaux.fr/) and run
+`gp` in this folder:
+
+    default(parisizemax, "8G");
+    default(threadsizemax, "1G");
+    c = read("alexander_front_50px.cert.gp");
+    P = eval(readstr("alexander_front_50px.prime.txt")[1]);
+    c[1][1] == P
+    primecertisvalid(c)
+
+Both answers should be `1`: the certificate is for the published number, and it is
+valid. The last command takes about an hour. Without the two memory settings it
+stops with a "thread stack overflows" error.
 
 ## Homage
 

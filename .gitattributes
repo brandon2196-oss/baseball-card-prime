@@ -1,6 +1,10 @@
 # Same bytes on every machine, so MANIFEST.sha256 always matches.
 * text=auto eol=lf
-*.prime.txt -diff linguist-generated
+# Number and image files: stored exactly as they are, never converted.
+*.prime.txt -text -diff linguist-generated
+*.cert.gp -text -diff linguist-generated
+*.cert.primo -text -diff linguist-generated
+*.png binary
 *.ots binary
 # Milestone manifest was OpenTimestamped on Windows (CRLF). Pin byte-exact so the
 # Bitcoin attestation in proofs/milestone-*.MANIFEST.sha256.ots keeps verifying.

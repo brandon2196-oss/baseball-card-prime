@@ -11,3 +11,6 @@ That re-tests primality (BPSW + at least 26 Miller-Rabin rounds) and rebuilds th
 from the prime, confirming the SHA-256 matches. Primes are probable primes by
 the BPSW standard used for all large general primes; a deterministic ECPP proof
 would be a separate, much larger computation.
+
+The 50px front (alexander_front_50px) also has a full ECPP proof, checked with
+PARI/GP: see alexander_front_50px.cert.gp and README.md.
