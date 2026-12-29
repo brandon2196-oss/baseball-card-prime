@@ -178,7 +178,8 @@
   @media(max-width:600px){
     .wrap{padding:0 16px}
     header .wrap{flex-direction:column;gap:8px;align-items:flex-start}
-    nav{width:100%;gap:16px;-webkit-overflow-scrolling:touch}
+    nav{width:100%;gap:12px;-webkit-overflow-scrolling:touch}
+    nav a{font-size:13px}
     .hero{padding:40px 0 24px}
     h1{font-size:34px}
     .sub{font-size:16px}
@@ -209,6 +210,7 @@
     <a href="#origin">Origin</a>
     <a href="#how">How</a>
     <a href="#nft">NFT?</a>
+    <a href="#proof">Proof</a>
     <a href="#verify">Verify</a>
   </nav>
 </div></header>
@@ -238,6 +240,7 @@
           <dt>card</dt><dd>C.J. Alexander · Topps Update Halloween parallel · #3/5</dd>
           <dt>form</dt><dd>front/back image bytes encoded as prime integers</dd>
           <dt>check</dt><dd>browser hash match + repo verification scripts</dd>
+          <dt>proof</dt><dd>the 50px front is a proven prime (ECPP certificate)</dd>
         </dl>
         <div class="digitsHead"><b>live prime preview</b><span id="heroLabel">front · 50px</span></div>
         <div class="digits" id="heroDigits">loading a preview of the prime…</div>
@@ -352,11 +355,25 @@
     </div>
   </section>
 
+  <section id="proof">
+    <h2><span class="num">05</span>The first prime is proven</h2>
+    <p class="lead">Until December 2026 every number here was a <em>probable</em> prime: it had passed strong tests that no composite number is known to pass, but nobody had proved it. The 50px front now has a real proof. An elliptic curve primality certificate (ECPP) lets anyone confirm, step by step, that the 13,005-digit number is prime, without trusting me or my computer.</p>
+    <div class="steps">
+      <div class="card"><div class="big">861</div><h3>Steps in the certificate</h3><p>Each step swaps the number for a smaller one, from 43,200 bits down to 91, where it can be tested directly.</p></div>
+      <div class="card"><div class="big">60 h</div><h3>To compute</h3><p>About 60 hours on 12 processor cores with the open-source CM software, in December 2026.</p></div>
+      <div class="card"><div class="big">2&times;</div><h3>Checked independently</h3><p>Two versions of PARI/GP on two computers each confirmed the certificate, in under an hour each.</p></div>
+    </div>
+    <p class="note"><strong>What is and is not proven:</strong> only the 50px front has a certificate. The other eight numbers are still probable primes. The certificate file and the six commands to check it are in the repository.</p>
+    <div class="cta" style="justify-content:flex-start">
+      <a class="btn ghost" href="https://github.com/brandon2196-oss/baseball-card-prime#proof-for-the-50px-front" target="_blank" rel="noopener">How to check the proof &rarr;</a>
+    </div>
+  </section>
+
   <section id="verify">
-    <h2><span class="num">05</span>How to check it yourself</h2>
+    <h2><span class="num">06</span>How to check it yourself</h2>
     <p class="lead">The decoder above runs in your browser. It fetches the public prime and metadata, subtracts the offset, rebuilds the RGB pixels, and recomputes the SHA-256 hash against the recorded original image bytes. The repository has the primes, metadata, and scripts for anyone who wants to inspect the process instead of taking the page's word for it.</p>
     <div class="callout">
-      <p class="lead" style="margin:0"><strong>One honest distinction:</strong> this page proves the <em>reconstruction</em> — the published number minus its offset rebuilds the exact card image, confirmed by SHA-256 in your browser. It does not prove the number is <em>prime</em>; that's a separate claim, re-checked by the repository's <code>verify.py</code> (BPSW + Miller–Rabin). Related, but not the same thing.</p>
+      <p class="lead" style="margin:0"><strong>One honest distinction:</strong> this page proves the <em>reconstruction</em> — the published number minus its offset rebuilds the exact card image, confirmed by SHA-256 in your browser. It does not prove the number is <em>prime</em>; that's a separate claim, re-checked by the repository's <code>verify.py</code> (BPSW + Miller–Rabin). Related, but not the same thing. The 50px front goes further: it has a full proof, described in <a href="#proof">section 05</a>.</p>
     </div>
     <div class="cta" style="justify-content:flex-start">
       <a class="btn ghost" href="https://github.com/brandon2196-oss/baseball-card-prime" target="_blank" rel="noopener">Open the repository →</a>
