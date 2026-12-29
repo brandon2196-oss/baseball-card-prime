@@ -76,7 +76,7 @@ for 50 rounds runs Baillie-PSW plus 26, and a request for 5 runs Baillie-PSW alo
 The 50px front is a proven prime. The other eight are probable primes.
 
 The proof is an elliptic curve primality certificate (ECPP) of 861 steps, computed
-in December 2026 with [CM](https://www.multiprecision.org/cm/) 0.4.4 in about 58
+in December 2026 with [CM](https://www.multiprecision.org/cm/) 0.4.4 in about 60
 hours on 12 processor cores. Two files hold it:
 
 - `alexander_front_50px.cert.gp`: the certificate in PARI/GP format
